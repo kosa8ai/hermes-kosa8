@@ -64,10 +64,10 @@ def test_create_without_a_key_explains_what_to_do():
         Kosa8Provider().create_environment(cwd="/workspace", timeout=30)
 
 
-def test_setup_text_states_the_price_floor_without_promising_a_free_tier():
+def test_setup_text_states_starter_and_the_price_floor():
     text = " ".join(Kosa8Provider().setup_instructions()).lower()
-    assert "$29/month" in text
-    assert "free" not in text
+    assert "starter is free with no card" in text
+    assert "$29 a month" in text
 
 
 def test_a_broken_config_read_falls_back_to_defaults():
