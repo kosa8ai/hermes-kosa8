@@ -1,5 +1,7 @@
 # kosa8 Cloud terminal backend for Hermes Agent
 
+**[kosa8](https://kosa8.com): Zero Trust cybersecurity infrastructure for AI agents.** Every agent sealed in its own microVM. Every action verified and recorded.
+
 Run Hermes's terminal, file and code tools in a [kosa8 Cloud](https://kosa8.com) sandbox instead
 of on your machine. Each sandbox is a microVM with its own kernel; Hermes reaches it over the
 kosa8 Cloud HTTPS API.
@@ -15,8 +17,8 @@ hermes plugins enable kosa8
 
 ## Configure
 
-1. Create an API key in the kosa8 Cloud dashboard (<https://app.kosa8.com>). kosa8 Cloud is a
-   paid service; plans start at $29/month.
+1. Create an API key in the kosa8 Cloud dashboard (<https://app.kosa8.com>). New accounts start on
+   Starter: free, no card, with $10 of one-time kosa8 Cloud usage; paid plans start at $29 a month.
 2. Put it in your profile's `.env` (or a Hermes secret source) as `KOSA8_API_KEY`.
 3. Select the backend:
 
