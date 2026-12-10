@@ -126,7 +126,7 @@ class Kosa8Provider(TerminalEnvironmentProvider):
         lines = []
         if not self.is_available():
             lines.append(f"Set {API_KEY_ENV} to a kosa8 Cloud API key from {SIGNUP_URL} "
-                         "(Starter is free with no card and $10 of one-time usage; paid plans from $29 a month).")
+                         "(Starter is free with no card; https://kosa8.com/pricing/ lists what it includes; paid plans from $29 a month).")
         lines.append(f"Template: {self.settings()['template']} (change it with "
                      "`hermes config set plugins.entries.kosa8.settings.template <template>`).")
         lines.append(f"Docs: {DOCS_URL}")
