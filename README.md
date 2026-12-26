@@ -17,6 +17,8 @@ hermes plugins enable kosa8
 
 ## Configure
 
+No key yet? Sign up at https://app.kosa8.com/signup?utm_source=hermes-kosa8 and pick a plan (from $1 a month, see https://kosa8.com/pricing/).
+
 1. Create an API key in the kosa8 Cloud dashboard (<https://app.kosa8.com>). kosa8 Cloud needs a
    paid plan: pick one at https://kosa8.com/pricing/.
 2. Put it in your profile's `.env` (or a Hermes secret source) as `KOSA8_API_KEY`.
