@@ -12,6 +12,12 @@ kosa8 Cloud HTTPS API.
 hermes plugins install kosa8          # from the Hermes plugin catalog, once listed
 # or straight from this repository:
 hermes plugins install https://github.com/kosa8ai/hermes-kosa8
+```
+
+Or from PyPI, into the same Python environment as Hermes:
+
+```bash
+pip install hermes-kosa8
 hermes plugins enable kosa8
 ```
 
