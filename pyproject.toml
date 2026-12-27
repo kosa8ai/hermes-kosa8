@@ -1,3 +1,7 @@
+[build-system]
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
+
 [project]
 name = "hermes-kosa8"
 version = "0.1.0"
@@ -13,6 +17,25 @@ dependencies = ["httpx>=0.27,<1"]
 Homepage = "https://github.com/kosa8ai/hermes-kosa8"
 Repository = "https://github.com/kosa8ai/hermes-kosa8"
 Documentation = "https://docs.kosa8.com"
+
+# `pip install hermes-kosa8` puts the plugin on Hermes's pip entry point
+# (hermes_agent.plugins); `hermes plugins install <git url>` still uses this
+# folder as it is, with plugin.yaml.
+[project.entry-points."hermes_agent.plugins"]
+kosa8 = "hermes_kosa8"
+
+[tool.hatch.build.targets.wheel]
+bypass-selection = true
+
+[tool.hatch.build.targets.wheel.force-include]
+"__init__.py" = "hermes_kosa8/__init__.py"
+"provider.py" = "hermes_kosa8/provider.py"
+"kosa8_env.py" = "hermes_kosa8/kosa8_env.py"
+"_kosa8.py" = "hermes_kosa8/_kosa8.py"
+"plugin.yaml" = "hermes_kosa8/plugin.yaml"
+
+[tool.hatch.build.targets.sdist]
+include = ["__init__.py", "provider.py", "kosa8_env.py", "_kosa8.py", "plugin.yaml", "README.md", "LICENSE", "tests"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
